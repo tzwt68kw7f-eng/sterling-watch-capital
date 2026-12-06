@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PrimeWatch</title>
+<title>Sterling Watch Capital</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -120,14 +120,13 @@ footer {
   line-height: 1.6;
   margin-bottom: 15px;
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>PRIMEWATCH</h1>
+  <h1>STERLING WATCH CAPITAL</h1>
   <p>Advertising and Video Campaign Platform</p>
 </header>
 
@@ -189,7 +188,6 @@ footer {
 
     <div id="loginMessage" class="message hidden"></div>
   </div>
-
 
   <!-- MEMBER REGISTRATION -->
 
@@ -263,7 +261,6 @@ footer {
 
 </section>
 
-
 <!-- MEMBER DASHBOARD -->
 
 <section id="dashboardSection" class="hidden">
@@ -284,7 +281,6 @@ footer {
       Logout
     </button>
   </div>
-
 
   <!-- ADVERTISER REGISTRATION -->
 
@@ -356,7 +352,6 @@ footer {
 
   </div>
 
-
   <!-- CAMPAIGNS -->
 
   <div class="card">
@@ -372,7 +367,6 @@ footer {
     </div>
   </div>
 
-
   <!-- VIDEO CAMPAIGNS -->
 
   <div class="card">
@@ -383,7 +377,6 @@ footer {
       the campaign viewing system is connected.
     </p>
   </div>
-
 
   <!-- REWARDS -->
 
@@ -402,18 +395,15 @@ footer {
 </main>
 
 <footer>
-  PrimeWatch © 2026
+  Sterling Watch Capital © 2026
   <br>
   Advertising platform
 </footer>
 
-
 <!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="app.js"></script>
-
 
 <script>
 
@@ -432,7 +422,6 @@ function clearMessage(id) {
   element.textContent = "";
   element.classList.add("hidden");
 }
-
 
 // =====================================
 // AUTHENTICATION METHOD SWITCHING
@@ -469,7 +458,6 @@ function updateLoginMethod() {
   clearMessage("loginMessage");
 }
 
-
 function updateRegisterMethod() {
 
   const method =
@@ -501,7 +489,6 @@ function updateRegisterMethod() {
   clearMessage("registerMessage");
 }
 
-
 document.getElementById("loginMethod")
 .addEventListener("change", updateLoginMethod);
 
@@ -510,7 +497,6 @@ document.getElementById("registerMethod")
 
 updateLoginMethod();
 updateRegisterMethod();
-
 
 // =====================================
 // MEMBER LOGIN
@@ -570,7 +556,6 @@ document.getElementById("loginForm")
   }
 
 });
-
 
 // =====================================
 // MEMBER REGISTRATION
@@ -657,7 +642,6 @@ document.getElementById("registerForm")
 
 });
 
-
 // =====================================
 // ADVERTISER REGISTRATION
 // =====================================
@@ -711,7 +695,6 @@ document.getElementById("advertiserForm")
 
 });
 
-
 // =====================================
 // LOAD ADVERTISER PROFILE
 // =====================================
@@ -760,7 +743,6 @@ async function loadAdvertiser() {
 
 }
 
-
 // =====================================
 // LOAD MEMBER DASHBOARD
 // =====================================
@@ -799,7 +781,6 @@ async function showDashboard() {
 
 }
 
-
 // =====================================
 // LOGOUT
 // =====================================
@@ -826,7 +807,6 @@ document.getElementById("logoutButton")
   }
 
 });
-
 
 // =====================================
 // CHECK EXISTING SESSION
