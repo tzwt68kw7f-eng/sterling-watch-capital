@@ -11,16 +11,51 @@ const supabaseClient = window.supabase.createClient(
 );
 
 // =====================================
-// MEMBER REGISTRATION
+// PHONE NUMBER FORMATTING
+// =====================================
+
+function formatPhoneNumber(phone) {
+  let number = String(phone || "").trim();
+
+  // Remove spaces, brackets and hyphens
+  number = number.replace(/[\s\-()]/g, "");
+
+  // Convert international dialing prefix
+  if (number.startsWith("00")) {
+    number = "+" + number.slice(2);
+  }
+
+  // Zimbabwe local format: 0771234567
+  if (number.startsWith("0")) {
+    number = "+263" + number.slice(1);
+  }
+
+  // Zimbabwe international format without +
+  else if (number.startsWith("263")) {
+    number = "+" + number;
+  }
+
+  // Validate international format
+  if (!/^\+[1-9]\d{7,14}$/.test(number)) {
+    throw new Error(
+      "Enter a valid phone number with country code, e.g. +263771234567."
+    );
+  }
+
+  return number;
+}
+
+// =====================================
+// MEMBER REGISTRATION - EMAIL
 // =====================================
 
 async function registerMember(email, password, fullname) {
   const { data, error } = await supabaseClient.auth.signUp({
-    email,
+    email: email.trim().toLowerCase(),
     password,
     options: {
       data: {
-        fullname: fullname
+        fullname: fullname.trim()
       }
     }
   });
@@ -30,13 +65,57 @@ async function registerMember(email, password, fullname) {
 }
 
 // =====================================
-// MEMBER LOGIN
+// MEMBER REGISTRATION - PHONE
+// NO SMS VERIFICATION
+// =====================================
+
+async function registerMemberWithPhone(
+  phone,
+  password,
+  fullname
+) {
+  const formattedPhone = formatPhoneNumber(phone);
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    phone: formattedPhone,
+    password,
+    options: {
+      data: {
+        fullname: fullname.trim()
+      }
+    }
+  });
+
+  if (error) throw error;
+
+  return data;
+}
+
+// =====================================
+// MEMBER LOGIN - EMAIL
 // =====================================
 
 async function loginMember(email, password) {
   const { data, error } =
     await supabaseClient.auth.signInWithPassword({
-      email,
+      email: email.trim().toLowerCase(),
+      password
+    });
+
+  if (error) throw error;
+  return data;
+}
+
+// =====================================
+// MEMBER LOGIN - PHONE
+// =====================================
+
+async function loginMemberWithPhone(phone, password) {
+  const formattedPhone = formatPhoneNumber(phone);
+
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      phone: formattedPhone,
       password
     });
 
@@ -78,17 +157,20 @@ async function getMemberProfile() {
 
   if (!userData.user) return null;
 
+  const user = userData.user;
+
   const { data, error } = await supabaseClient
     .from("profiles")
     .select("id, full_name, phone, created_at")
-    .eq("id", userData.user.id)
+    .eq("id", user.id)
     .single();
 
   if (error) throw error;
 
   return {
     ...data,
-    email: userData.user.email
+    email: user.email || null,
+    phone: data.phone || user.phone || null
   };
 }
 
@@ -110,7 +192,9 @@ async function registerAdvertiser(
   const user = userData.user;
 
   if (!user) {
-    throw new Error("Please log in before registering a business.");
+    throw new Error(
+      "Please log in before registering a business."
+    );
   }
 
   const { data: existing, error: checkError } =
@@ -201,12 +285,20 @@ async function getAdvertiserCampaigns() {
 
 window.SterlingAuth = {
   registerMember,
+  registerMemberWithPhone,
+
   loginMember,
+  loginMemberWithPhone,
+
   logoutMember,
   checkLogin,
   getMemberProfile,
+
   registerAdvertiser,
   getAdvertiserProfile,
   getAdvertiserCampaigns,
+
+  formatPhoneNumber,
+
   supabaseClient
 };
