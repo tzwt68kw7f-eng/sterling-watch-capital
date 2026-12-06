@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sterling Watch Capital</title>
+<title>PrimeWatch</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -111,13 +111,23 @@ footer {
   font-size: 13px;
 }
 
+.auth-note {
+  background: #edf4ff;
+  padding: 12px;
+  border-radius: 7px;
+  color: #25466e;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>STERLING WATCH CAPITAL</h1>
+  <h1>PRIMEWATCH</h1>
   <p>Advertising and Video Campaign Platform</p>
 </header>
 
@@ -127,46 +137,134 @@ footer {
 
 <section id="authSection">
 
+  <!-- MEMBER LOGIN -->
+
   <div class="card">
     <h2>Member Login</h2>
 
     <form id="loginForm">
-      <label>Email address</label>
-      <input type="email" id="loginEmail" required>
+
+      <label>Login method</label>
+      <select id="loginMethod">
+        <option value="email">Email address</option>
+        <option value="phone">Phone number</option>
+      </select>
+
+      <div id="loginEmailArea">
+        <label>Email address</label>
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Enter your email"
+          required
+        >
+      </div>
+
+      <div id="loginPhoneArea" class="hidden">
+        <label>Phone number</label>
+        <input
+          type="tel"
+          id="loginPhone"
+          placeholder="+263771234567"
+          autocomplete="tel"
+          disabled
+        >
+        <p class="muted">
+          Enter your number with country code.
+          Zimbabwe example: +263771234567
+        </p>
+      </div>
 
       <label>Password</label>
-      <input type="password" id="loginPassword" required>
+      <input
+        type="password"
+        id="loginPassword"
+        required
+        autocomplete="current-password"
+      >
 
       <button type="submit">Login</button>
+
     </form>
 
     <div id="loginMessage" class="message hidden"></div>
   </div>
 
+
+  <!-- MEMBER REGISTRATION -->
+
   <div class="card">
     <h2>Create Member Account</h2>
 
     <form id="registerForm">
+
       <label>Full name</label>
-      <input type="text" id="registerName" required>
+      <input
+        type="text"
+        id="registerName"
+        placeholder="Enter your full name"
+        required
+      >
 
-      <label>Email address</label>
-      <input type="email" id="registerEmail" required>
+      <label>Registration method</label>
+      <select id="registerMethod">
+        <option value="email">Register with Email</option>
+        <option value="phone">Register with Phone Number</option>
+      </select>
 
-      <label>Password</label>
-      <input type="password" id="registerPassword"
-        minlength="8" required>
+      <div id="registerEmailArea">
+        <label>Email address</label>
+        <input
+          type="email"
+          id="registerEmail"
+          placeholder="Enter your email"
+          required
+        >
+      </div>
 
-      <button type="submit">Register</button>
+      <div id="registerPhoneArea" class="hidden">
+        <label>Phone number</label>
+        <input
+          type="tel"
+          id="registerPhone"
+          placeholder="+263771234567"
+          autocomplete="tel"
+          disabled
+        >
+
+        <p class="muted">
+          Zimbabwe example: +263771234567
+        </p>
+      </div>
+
+      <label>Create password</label>
+      <input
+        type="password"
+        id="registerPassword"
+        minlength="8"
+        placeholder="Minimum 8 characters"
+        required
+        autocomplete="new-password"
+      >
+
+      <button type="submit">Create Account</button>
+
     </form>
 
+    <div class="auth-note">
+      You can register using email or phone number.
+      Phone registration does not send an SMS verification code.
+      An unverified phone number does not prove ownership.
+    </div>
+
     <div id="registerMessage" class="message hidden"></div>
+
   </div>
 
 </section>
 
 
-<!-- DASHBOARD -->
+<!-- MEMBER DASHBOARD -->
 
 <section id="dashboardSection" class="hidden">
 
@@ -177,7 +275,10 @@ footer {
     <p id="memberName">Loading...</p>
 
     <p><strong>Email</strong></p>
-    <p id="memberEmail">Loading...</p>
+    <p id="memberEmail">Not provided</p>
+
+    <p><strong>Phone number</strong></p>
+    <p id="memberPhone">Not provided</p>
 
     <button id="logoutButton" class="secondary">
       Logout
@@ -256,7 +357,7 @@ footer {
   </div>
 
 
-  <!-- CAMPAIGN SECTION -->
+  <!-- CAMPAIGNS -->
 
   <div class="card">
     <h2>My Advertising Campaigns</h2>
@@ -272,10 +373,11 @@ footer {
   </div>
 
 
-  <!-- MEMBER VIDEO AREA -->
+  <!-- VIDEO CAMPAIGNS -->
 
   <div class="card">
     <h2>Video Campaigns</h2>
+
     <p class="muted">
       Approved advertising videos will appear here when
       the campaign viewing system is connected.
@@ -283,7 +385,7 @@ footer {
   </div>
 
 
-  <!-- REWARDS INFORMATION -->
+  <!-- REWARDS -->
 
   <div class="card">
     <h2>Rewards Information</h2>
@@ -300,24 +402,24 @@ footer {
 </main>
 
 <footer>
-  Sterling Watch Capital © 2026
+  PrimeWatch © 2026
   <br>
-  Advertising platform prototype
+  Advertising platform
 </footer>
 
 
-<!-- SUPABASE LIBRARY -->
+<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- APPLICATION CODE -->
 
 <script src="app.js"></script>
 
 
 <script>
 
+// =====================================
 // DISPLAY MESSAGES
+// =====================================
 
 function showMessage(id, message) {
   const element = document.getElementById(id);
@@ -325,23 +427,135 @@ function showMessage(id, message) {
   element.classList.remove("hidden");
 }
 
+function clearMessage(id) {
+  const element = document.getElementById(id);
+  element.textContent = "";
+  element.classList.add("hidden");
+}
 
-// LOGIN
+
+// =====================================
+// AUTHENTICATION METHOD SWITCHING
+// =====================================
+
+function updateLoginMethod() {
+
+  const method =
+    document.getElementById("loginMethod").value;
+
+  const emailArea =
+    document.getElementById("loginEmailArea");
+
+  const phoneArea =
+    document.getElementById("loginPhoneArea");
+
+  const emailInput =
+    document.getElementById("loginEmail");
+
+  const phoneInput =
+    document.getElementById("loginPhone");
+
+  const isPhone = method === "phone";
+
+  emailArea.classList.toggle("hidden", isPhone);
+  phoneArea.classList.toggle("hidden", !isPhone);
+
+  emailInput.required = !isPhone;
+  emailInput.disabled = isPhone;
+
+  phoneInput.required = isPhone;
+  phoneInput.disabled = !isPhone;
+
+  clearMessage("loginMessage");
+}
+
+
+function updateRegisterMethod() {
+
+  const method =
+    document.getElementById("registerMethod").value;
+
+  const emailArea =
+    document.getElementById("registerEmailArea");
+
+  const phoneArea =
+    document.getElementById("registerPhoneArea");
+
+  const emailInput =
+    document.getElementById("registerEmail");
+
+  const phoneInput =
+    document.getElementById("registerPhone");
+
+  const isPhone = method === "phone";
+
+  emailArea.classList.toggle("hidden", isPhone);
+  phoneArea.classList.toggle("hidden", !isPhone);
+
+  emailInput.required = !isPhone;
+  emailInput.disabled = isPhone;
+
+  phoneInput.required = isPhone;
+  phoneInput.disabled = !isPhone;
+
+  clearMessage("registerMessage");
+}
+
+
+document.getElementById("loginMethod")
+.addEventListener("change", updateLoginMethod);
+
+document.getElementById("registerMethod")
+.addEventListener("change", updateRegisterMethod);
+
+updateLoginMethod();
+updateRegisterMethod();
+
+
+// =====================================
+// MEMBER LOGIN
+// =====================================
 
 document.getElementById("loginForm")
 .addEventListener("submit", async function(event) {
 
   event.preventDefault();
 
-  const email =
-    document.getElementById("loginEmail").value.trim();
+  const method =
+    document.getElementById("loginMethod").value;
 
   const password =
     document.getElementById("loginPassword").value;
 
+  const button = this.querySelector("button");
+
+  button.disabled = true;
+
+  clearMessage("loginMessage");
+
   try {
 
-    await window.SterlingAuth.loginMember(email, password);
+    if (method === "email") {
+
+      const email =
+        document.getElementById("loginEmail").value.trim();
+
+      await window.SterlingAuth.loginMember(
+        email,
+        password
+      );
+
+    } else {
+
+      const phone =
+        document.getElementById("loginPhone").value.trim();
+
+      await window.SterlingAuth.loginMemberWithPhone(
+        phone,
+        password
+      );
+
+    }
 
     await showDashboard();
 
@@ -349,12 +563,18 @@ document.getElementById("loginForm")
 
     showMessage("loginMessage", error.message);
 
+  } finally {
+
+    button.disabled = false;
+
   }
 
 });
 
 
+// =====================================
 // MEMBER REGISTRATION
+// =====================================
 
 document.getElementById("registerForm")
 .addEventListener("submit", async function(event) {
@@ -364,35 +584,83 @@ document.getElementById("registerForm")
   const fullname =
     document.getElementById("registerName").value.trim();
 
-  const email =
-    document.getElementById("registerEmail").value.trim();
+  const method =
+    document.getElementById("registerMethod").value;
 
   const password =
     document.getElementById("registerPassword").value;
 
+  const button = this.querySelector("button");
+
+  button.disabled = true;
+
+  clearMessage("registerMessage");
+
   try {
 
-    await window.SterlingAuth.registerMember(
-      email,
-      password,
-      fullname
-    );
+    let result;
 
-    showMessage(
-      "registerMessage",
-      "Registration submitted. Check your email if confirmation is required."
-    );
+    if (method === "email") {
+
+      const email =
+        document.getElementById("registerEmail").value.trim();
+
+      result = await window.SterlingAuth.registerMember(
+        email,
+        password,
+        fullname
+      );
+
+    } else {
+
+      const phone =
+        document.getElementById("registerPhone").value.trim();
+
+      result = await window.SterlingAuth.registerMemberWithPhone(
+        phone,
+        password,
+        fullname
+      );
+
+    }
+
+    if (result.session) {
+
+      showMessage(
+        "registerMessage",
+        "Your account has been created successfully."
+      );
+
+      await showDashboard();
+
+    } else {
+
+      showMessage(
+        "registerMessage",
+        "Registration submitted. Check your email if email confirmation is required."
+      );
+
+    }
+
+    this.reset();
+    updateRegisterMethod();
 
   } catch(error) {
 
     showMessage("registerMessage", error.message);
+
+  } finally {
+
+    button.disabled = false;
 
   }
 
 });
 
 
+// =====================================
 // ADVERTISER REGISTRATION
+// =====================================
 
 document.getElementById("advertiserForm")
 .addEventListener("submit", async function(event) {
@@ -444,7 +712,9 @@ document.getElementById("advertiserForm")
 });
 
 
+// =====================================
 // LOAD ADVERTISER PROFILE
+// =====================================
 
 async function loadAdvertiser() {
 
@@ -491,7 +761,9 @@ async function loadAdvertiser() {
 }
 
 
-// LOAD DASHBOARD
+// =====================================
+// LOAD MEMBER DASHBOARD
+// =====================================
 
 async function showDashboard() {
 
@@ -512,7 +784,10 @@ async function showDashboard() {
       profile.full_name || "Member";
 
     document.getElementById("memberEmail").textContent =
-      profile.email || "";
+      profile.email || "Not provided";
+
+    document.getElementById("memberPhone").textContent =
+      profile.phone || "Not provided";
 
     await loadAdvertiser();
 
@@ -525,7 +800,9 @@ async function showDashboard() {
 }
 
 
+// =====================================
 // LOGOUT
+// =====================================
 
 document.getElementById("logoutButton")
 .addEventListener("click", async function() {
@@ -540,6 +817,8 @@ document.getElementById("logoutButton")
     document.getElementById("authSection")
       .classList.remove("hidden");
 
+    this.disabled = false;
+
   } catch(error) {
 
     alert(error.message);
@@ -549,7 +828,9 @@ document.getElementById("logoutButton")
 });
 
 
+// =====================================
 // CHECK EXISTING SESSION
+// =====================================
 
 async function initializeWebsite() {
 
@@ -559,9 +840,7 @@ async function initializeWebsite() {
       await window.SterlingAuth.checkLogin();
 
     if (session) {
-
       await showDashboard();
-
     }
 
   } catch(error) {
