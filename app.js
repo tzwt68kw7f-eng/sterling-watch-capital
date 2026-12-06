@@ -1,6 +1,5 @@
 
-const SUPABASE_URL =
-  "https://nfeyyzhorinkhesxwpdp.supabase.co";
+const SUPABASE_URL = "https://nfeyyzhorinkhesxwpdp.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_HNHgB0Ilaw4A6Onpm7kiSA_oSpUt93a";
@@ -10,13 +9,14 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_PUBLISHABLE_KEY
 );
 
-// Register a member
 async function registerMember(email, password, fullname) {
   const { data, error } = await supabaseClient.auth.signUp({
     email,
     password,
     options: {
-      data: { fullname }
+      data: {
+        fullname: fullname
+      }
     }
   });
 
@@ -24,7 +24,6 @@ async function registerMember(email, password, fullname) {
   return data;
 }
 
-// Log in
 async function loginMember(email, password) {
   const { data, error } =
     await supabaseClient.auth.signInWithPassword({
@@ -36,13 +35,12 @@ async function loginMember(email, password) {
   return data;
 }
 
-// Log out
 async function logoutMember() {
   const { error } = await supabaseClient.auth.signOut();
+
   if (error) throw error;
 }
 
-// Check login session
 async function checkLogin() {
   const { data, error } =
     await supabaseClient.auth.getSession();
@@ -51,25 +49,25 @@ async function checkLogin() {
   return data.session;
 }
 
-// Retrieve the logged-in member's profile
 async function getMemberProfile() {
-  const { data: { user }, error: userError } =
+  const { data: userData, error: userError } =
     await supabaseClient.auth.getUser();
 
   if (userError) throw userError;
-  if (!user) return null;
+
+  if (!userData.user) return null;
 
   const { data, error } = await supabaseClient
     .from("profiles")
     .select("id, full_name, phone, created_at")
-    .eq("id", user.id)
+    .eq("id", userData.user.id)
     .single();
 
   if (error) throw error;
 
   return {
     ...data,
-    email: user.email
+    email: userData.user.email
   };
 }
 
@@ -78,7 +76,6 @@ window.SterlingAuth = {
   loginMember,
   logoutMember,
   checkLogin,
-  getMemberProfile
+  getMemberProfile,
+  supabaseClient
 };
-
-console.log("Sterling Watch Capital loaded successfully.");
