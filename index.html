@@ -5,835 +5,385 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sterling Watch Capital</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f5f8;
-  color: #172033;
-}
-
-header {
-  background: #101c35;
-  color: white;
-  text-align: center;
-  padding: 24px 15px;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 25px;
-  letter-spacing: 1px;
-}
-
-header p {
-  color: #cbd5e1;
-  margin-bottom: 0;
-}
-
-main {
-  max-width: 850px;
-  margin: 25px auto;
-  padding: 15px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0,0,0,.06);
-}
-
-h2 { color: #142747; margin-top: 0; }
-
-input, select {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0 15px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  font-size: 15px;
-  background: white;
-}
-
-button {
-  width: 100%;
-  padding: 13px;
-  border: none;
-  border-radius: 7px;
-  background: #173d72;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 8px;
-}
-
-button.secondary { background: #64748b; }
-
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-.hidden { display: none !important; }
-
-.message {
-  padding: 12px;
-  margin: 12px 0;
-  border-radius: 7px;
-  background: #edf2f7;
-  overflow-wrap: anywhere;
-}
-
-.status {
-  display: inline-block;
-  padding: 7px 12px;
-  border-radius: 20px;
-  background: #fff1c2;
-  color: #805500;
-  font-weight: bold;
-}
-
-.muted {
-  color: #64748b;
-  line-height: 1.6;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #64748b;
-  font-size: 13px;
-}
-
-.auth-note {
-  background: #edf4ff;
-  padding: 12px;
-  border-radius: 7px;
-  color: #25466e;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 15px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f5f8;color:#172033}
+header{background:#101c35;color:white;text-align:center;padding:24px 15px}
+header h1{margin:0;font-size:25px}
+header p{color:#cbd5e1}
+main{max-width:900px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin-bottom:20px;border-radius:12px;box-shadow:0 3px 12px #0000000d}
+h2{color:#142747;margin-top:0}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;background:white}
+button{width:100%;padding:13px;border:0;border-radius:7px;background:#173d72;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
+button.secondary{background:#64748b}
+button:disabled{opacity:.6}
+.hidden{display:none!important}
+.message{padding:12px;margin:12px 0;border-radius:7px;background:#edf2f7;overflow-wrap:anywhere}
+.status{display:inline-block;padding:7px 12px;border-radius:20px;background:#fff1c2;color:#805500;font-weight:bold}
+.muted{color:#64748b;line-height:1.6}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f8;padding:12px;border-radius:7px;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>STERLING WATCH CAPITAL</h1>
-  <p>Advertising and Video Campaign Platform</p>
+<h1>STERLING WATCH CAPITAL</h1>
+<p>Advertising and Video Campaign Platform</p>
 </header>
 
 <main>
 
-<!-- AUTHENTICATION -->
-
 <section id="authSection">
+<div class="card">
+<h2>Member Login</h2>
+<form id="loginForm">
+<label>Login method</label>
+<select id="loginMethod">
+<option value="email">Email address</option>
+<option value="phone">Phone number</option>
+</select>
+<div id="loginEmailArea">
+<label>Email</label>
+<input type="email" id="loginEmail" required>
+</div>
+<div id="loginPhoneArea" class="hidden">
+<label>Phone</label>
+<input type="tel" id="loginPhone" placeholder="+263771234567" disabled>
+</div>
+<label>Password</label>
+<input type="password" id="loginPassword" required>
+<button type="submit">Login</button>
+</form>
+<div id="loginMessage" class="message hidden"></div>
+</div>
 
-  <!-- MEMBER LOGIN -->
-
-  <div class="card">
-    <h2>Member Login</h2>
-
-    <form id="loginForm">
-
-      <label>Login method</label>
-      <select id="loginMethod">
-        <option value="email">Email address</option>
-        <option value="phone">Phone number</option>
-      </select>
-
-      <div id="loginEmailArea">
-        <label>Email address</label>
-        <input
-          type="email"
-          id="loginEmail"
-          placeholder="Enter your email"
-          required
-        >
-      </div>
-
-      <div id="loginPhoneArea" class="hidden">
-        <label>Phone number</label>
-        <input
-          type="tel"
-          id="loginPhone"
-          placeholder="+263771234567"
-          autocomplete="tel"
-          disabled
-        >
-        <p class="muted">
-          Enter your number with country code.
-          Zimbabwe example: +263771234567
-        </p>
-      </div>
-
-      <label>Password</label>
-      <input
-        type="password"
-        id="loginPassword"
-        required
-        autocomplete="current-password"
-      >
-
-      <button type="submit">Login</button>
-
-    </form>
-
-    <div id="loginMessage" class="message hidden"></div>
-  </div>
-
-  <!-- MEMBER REGISTRATION -->
-
-  <div class="card">
-    <h2>Create Member Account</h2>
-
-    <form id="registerForm">
-
-      <label>Full name</label>
-      <input
-        type="text"
-        id="registerName"
-        placeholder="Enter your full name"
-        required
-      >
-
-      <label>Registration method</label>
-      <select id="registerMethod">
-        <option value="email">Register with Email</option>
-        <option value="phone">Register with Phone Number</option>
-      </select>
-
-      <div id="registerEmailArea">
-        <label>Email address</label>
-        <input
-          type="email"
-          id="registerEmail"
-          placeholder="Enter your email"
-          required
-        >
-      </div>
-
-      <div id="registerPhoneArea" class="hidden">
-        <label>Phone number</label>
-        <input
-          type="tel"
-          id="registerPhone"
-          placeholder="+263771234567"
-          autocomplete="tel"
-          disabled
-        >
-
-        <p class="muted">
-          Zimbabwe example: +263771234567
-        </p>
-      </div>
-
-      <label>Create password</label>
-      <input
-        type="password"
-        id="registerPassword"
-        minlength="8"
-        placeholder="Minimum 8 characters"
-        required
-        autocomplete="new-password"
-      >
-
-      <button type="submit">Create Account</button>
-
-    </form>
-
-    <div class="auth-note">
-      You can register using email or phone number.
-      Phone registration does not send an SMS verification code.
-      An unverified phone number does not prove ownership.
-    </div>
-
-    <div id="registerMessage" class="message hidden"></div>
-
-  </div>
-
+<div class="card">
+<h2>Create Member Account</h2>
+<form id="registerForm">
+<label>Full name</label>
+<input type="text" id="registerName" required>
+<label>Registration method</label>
+<select id="registerMethod">
+<option value="email">Email</option>
+<option value="phone">Phone number</option>
+</select>
+<div id="registerEmailArea">
+<label>Email</label>
+<input type="email" id="registerEmail" required>
+</div>
+<div id="registerPhoneArea" class="hidden">
+<label>Phone</label>
+<input type="tel" id="registerPhone" placeholder="+263771234567" disabled>
+</div>
+<label>Password</label>
+<input type="password" id="registerPassword" minlength="8" required>
+<button type="submit">Create Account</button>
+</form>
+<div id="registerMessage" class="message hidden"></div>
+</div>
 </section>
 
-<!-- MEMBER DASHBOARD -->
-
 <section id="dashboardSection" class="hidden">
+<div class="card">
+<h2>My Account</h2>
+<p><b>Full name</b></p><p id="memberName"></p>
+<p><b>Email</b></p><p id="memberEmail"></p>
+<p><b>Phone</b></p><p id="memberPhone"></p>
+<button id="logoutButton" class="secondary">Logout</button>
+</div>
 
-  <div class="card">
-    <h2>My Account</h2>
+<div class="card">
+<h2>Advertise With Us</h2>
+<div id="advertiserRegistrationArea">
+<form id="advertiserForm">
+<label>Business name</label><input id="businessName" required>
+<label>Contact person</label><input id="contactName" required>
+<label>Business email</label><input type="email" id="businessEmail" required>
+<label>Category</label>
+<select id="businessCategory" required>
+<option value="">Select category</option>
+<option>Retail</option><option>Technology</option>
+<option>Education</option><option>Food and Beverage</option>
+<option>Transport</option><option>Entertainment</option><option>Other</option>
+</select>
+<button type="submit">Submit Advertiser Registration</button>
+</form>
+</div>
+<div id="advertiserMessage" class="message hidden"></div>
+<div id="advertiserProfile" class="hidden">
+<h3>Advertiser Account</h3>
+<p>Business: <span id="displayBusiness"></span></p>
+<p>Contact: <span id="displayContact"></span></p>
+<p>Email: <span id="displayBusinessEmail"></span></p>
+<p>Category: <span id="displayCategory"></span></p>
+<p>Status: <span id="displayStatus" class="status"></span></p>
+</div>
+</div>
 
-    <p><strong>Full name</strong></p>
-    <p id="memberName">Loading...</p>
+<div class="card">
+<h2>My Advertising Campaigns</h2>
+<div id="campaignArea"><p>No campaigns available yet.</p></div>
+</div>
 
-    <p><strong>Email</strong></p>
-    <p id="memberEmail">Not provided</p>
+<div class="card">
+<h2>Video Campaigns</h2>
+<p class="muted">Approved advertising videos will appear here when the campaign viewing system is connected.</p>
+</div>
 
-    <p><strong>Phone number</strong></p>
-    <p id="memberPhone">Not provided</p>
+<div class="card">
+<h2>Rewards Information</h2>
+<p class="muted">Viewing rewards, if offered, will depend on verified advertiser-funded campaigns and disclosed terms.</p>
+</div>
+</section>
 
-    <button id="logoutButton" class="secondary">
-      Logout
-    </button>
-  </div>
+<!-- ADMIN DASHBOARD -->
 
-  <!-- ADVERTISER REGISTRATION -->
+<section id="adminSection" class="hidden">
+<div class="card">
+<h2>Administrator Dashboard</h2>
+<p class="muted">Secure administration area.</p>
+<span class="status">Administrator verified</span>
 
-  <div class="card">
-    <h2>Advertise With Us</h2>
-
-    <p class="muted">
-      Register your business to submit video advertising
-      campaigns for review.
-    </p>
-
-    <div id="advertiserRegistrationArea">
-
-      <form id="advertiserForm">
-
-        <label>Business name</label>
-        <input type="text" id="businessName" required>
-
-        <label>Contact person</label>
-        <input type="text" id="contactName" required>
-
-        <label>Business email</label>
-        <input type="email" id="businessEmail" required>
-
-        <label>Business category</label>
-        <select id="businessCategory" required>
-          <option value="">Select category</option>
-          <option value="Retail">Retail</option>
-          <option value="Technology">Technology</option>
-          <option value="Education">Education</option>
-          <option value="Food and Beverage">Food and Beverage</option>
-          <option value="Transport">Transport</option>
-          <option value="Entertainment">Entertainment</option>
-          <option value="Other">Other</option>
-        </select>
-
-        <button type="submit">
-          Submit Advertiser Registration
-        </button>
-
-      </form>
-
-    </div>
-
-    <div id="advertiserMessage" class="message hidden"></div>
-
-    <div id="advertiserProfile" class="hidden">
-      <h3>Advertiser Account</h3>
-
-      <p><strong>Business:</strong>
-        <span id="displayBusiness"></span>
-      </p>
-
-      <p><strong>Contact:</strong>
-        <span id="displayContact"></span>
-      </p>
-
-      <p><strong>Email:</strong>
-        <span id="displayBusinessEmail"></span>
-      </p>
-
-      <p><strong>Category:</strong>
-        <span id="displayCategory"></span>
-      </p>
-
-      <p><strong>Application status:</strong></p>
-      <span id="displayStatus" class="status">Pending</span>
-    </div>
-
-  </div>
-
-  <!-- CAMPAIGNS -->
-
-  <div class="card">
-    <h2>My Advertising Campaigns</h2>
-
-    <p class="muted">
-      Campaign submission will become available after
-      advertiser registration and approval.
-    </p>
-
-    <div id="campaignArea">
-      <p>No campaigns available yet.</p>
-    </div>
-  </div>
-
-  <!-- VIDEO CAMPAIGNS -->
-
-  <div class="card">
-    <h2>Video Campaigns</h2>
-
-    <p class="muted">
-      Approved advertising videos will appear here when
-      the campaign viewing system is connected.
-    </p>
-  </div>
-
-  <!-- REWARDS -->
-
-  <div class="card">
-    <h2>Rewards Information</h2>
-
-    <p class="muted">
-      Any future viewing rewards will be based on verified
-      advertiser-funded campaigns and their disclosed terms.
-      No deposits or guaranteed returns are required.
-    </p>
-  </div>
-
+<h3>Database Management</h3>
+<label>Select section</label>
+<select id="adminTableSelect">
+<option value="profiles">Members</option>
+<option value="advertisers">Advertisers</option>
+<option value="campaigns">Campaigns</option>
+<option value="campaign_videos">Campaign Videos</option>
+<option value="advertiser_payments">Advertiser Payments</option>
+<option value="membership_plans">Membership Plans</option>
+<option value="memberships">Memberships</option>
+<option value="membership_payments">Membership Payments</option>
+<option value="reward_fund_allocations">Reward Fund Allocations</option>
+<option value="reward_ledger">Reward Ledger</option>
+<option value="video_tasks">Video Tasks</option>
+<option value="video_completions">Video Completions</option>
+<option value="referrals">Referrals</option>
+<option value="withdrawal_requests">Withdrawal Requests</option>
+<option value="host_settings">Host Settings</option>
+</select>
+<button id="loadAdminRecords">Load Records</button>
+<div id="adminMessage" class="message hidden"></div>
+<div id="adminRecords"></div>
+</div>
 </section>
 
 </main>
 
-<footer>
-  Sterling Watch Capital © 2026
-  <br>
-  Advertising platform
-</footer>
-
-<!-- SUPABASE -->
+<footer>Sterling Watch Capital © 2026<br>Advertising platform</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js"></script>
+<script src="apps.js"></script>
 
 <script>
-
-// =====================================
-// DISPLAY MESSAGES
-// =====================================
-
-function showMessage(id, message) {
-  const element = document.getElementById(id);
-  element.textContent = message;
-  element.classList.remove("hidden");
+function showMessage(id,message){
+const el=document.getElementById(id);
+el.textContent=message;
+el.classList.remove("hidden");
 }
 
-function clearMessage(id) {
-  const element = document.getElementById(id);
-  element.textContent = "";
-  element.classList.add("hidden");
+function clearMessage(id){
+const el=document.getElementById(id);
+el.textContent="";
+el.classList.add("hidden");
 }
 
-// =====================================
-// AUTHENTICATION METHOD SWITCHING
-// =====================================
-
-function updateLoginMethod() {
-
-  const method =
-    document.getElementById("loginMethod").value;
-
-  const emailArea =
-    document.getElementById("loginEmailArea");
-
-  const phoneArea =
-    document.getElementById("loginPhoneArea");
-
-  const emailInput =
-    document.getElementById("loginEmail");
-
-  const phoneInput =
-    document.getElementById("loginPhone");
-
-  const isPhone = method === "phone";
-
-  emailArea.classList.toggle("hidden", isPhone);
-  phoneArea.classList.toggle("hidden", !isPhone);
-
-  emailInput.required = !isPhone;
-  emailInput.disabled = isPhone;
-
-  phoneInput.required = isPhone;
-  phoneInput.disabled = !isPhone;
-
-  clearMessage("loginMessage");
+function switchMethod(selectId,emailAreaId,phoneAreaId,emailId,phoneId){
+const phone=document.getElementById(selectId).value==="phone";
+document.getElementById(emailAreaId).classList.toggle("hidden",phone);
+document.getElementById(phoneAreaId).classList.toggle("hidden",!phone);
+document.getElementById(emailId).disabled=phone;
+document.getElementById(emailId).required=!phone;
+document.getElementById(phoneId).disabled=!phone;
+document.getElementById(phoneId).required=phone;
 }
 
-function updateRegisterMethod() {
-
-  const method =
-    document.getElementById("registerMethod").value;
-
-  const emailArea =
-    document.getElementById("registerEmailArea");
-
-  const phoneArea =
-    document.getElementById("registerPhoneArea");
-
-  const emailInput =
-    document.getElementById("registerEmail");
-
-  const phoneInput =
-    document.getElementById("registerPhone");
-
-  const isPhone = method === "phone";
-
-  emailArea.classList.toggle("hidden", isPhone);
-  phoneArea.classList.toggle("hidden", !isPhone);
-
-  emailInput.required = !isPhone;
-  emailInput.disabled = isPhone;
-
-  phoneInput.required = isPhone;
-  phoneInput.disabled = !isPhone;
-
-  clearMessage("registerMessage");
-}
-
-document.getElementById("loginMethod")
-.addEventListener("change", updateLoginMethod);
-
-document.getElementById("registerMethod")
-.addEventListener("change", updateRegisterMethod);
-
-updateLoginMethod();
-updateRegisterMethod();
-
-// =====================================
-// MEMBER LOGIN
-// =====================================
-
-document.getElementById("loginForm")
-.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  const method =
-    document.getElementById("loginMethod").value;
-
-  const password =
-    document.getElementById("loginPassword").value;
-
-  const button = this.querySelector("button");
-
-  button.disabled = true;
-
-  clearMessage("loginMessage");
-
-  try {
-
-    if (method === "email") {
-
-      const email =
-        document.getElementById("loginEmail").value.trim();
-
-      await window.SterlingAuth.loginMember(
-        email,
-        password
-      );
-
-    } else {
-
-      const phone =
-        document.getElementById("loginPhone").value.trim();
-
-      await window.SterlingAuth.loginMemberWithPhone(
-        phone,
-        password
-      );
-
-    }
-
-    await showDashboard();
-
-  } catch(error) {
-
-    showMessage("loginMessage", error.message);
-
-  } finally {
-
-    button.disabled = false;
-
-  }
-
+document.getElementById("loginMethod").addEventListener("change",()=>{
+switchMethod("loginMethod","loginEmailArea","loginPhoneArea","loginEmail","loginPhone");
+});
+document.getElementById("registerMethod").addEventListener("change",()=>{
+switchMethod("registerMethod","registerEmailArea","registerPhoneArea","registerEmail","registerPhone");
 });
 
-// =====================================
-// MEMBER REGISTRATION
-// =====================================
-
-document.getElementById("registerForm")
-.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  const fullname =
-    document.getElementById("registerName").value.trim();
-
-  const method =
-    document.getElementById("registerMethod").value;
-
-  const password =
-    document.getElementById("registerPassword").value;
-
-  const button = this.querySelector("button");
-
-  button.disabled = true;
-
-  clearMessage("registerMessage");
-
-  try {
-
-    let result;
-
-    if (method === "email") {
-
-      const email =
-        document.getElementById("registerEmail").value.trim();
-
-      result = await window.SterlingAuth.registerMember(
-        email,
-        password,
-        fullname
-      );
-
-    } else {
-
-      const phone =
-        document.getElementById("registerPhone").value.trim();
-
-      result = await window.SterlingAuth.registerMemberWithPhone(
-        phone,
-        password,
-        fullname
-      );
-
-    }
-
-    if (result.session) {
-
-      showMessage(
-        "registerMessage",
-        "Your account has been created successfully."
-      );
-
-      await showDashboard();
-
-    } else {
-
-      showMessage(
-        "registerMessage",
-        "Registration submitted. Check your email if email confirmation is required."
-      );
-
-    }
-
-    this.reset();
-    updateRegisterMethod();
-
-  } catch(error) {
-
-    showMessage("registerMessage", error.message);
-
-  } finally {
-
-    button.disabled = false;
-
-  }
-
-});
-
-// =====================================
-// ADVERTISER REGISTRATION
-// =====================================
-
-document.getElementById("advertiserForm")
-.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  const businessName =
-    document.getElementById("businessName").value.trim();
-
-  const contactName =
-    document.getElementById("contactName").value.trim();
-
-  const email =
-    document.getElementById("businessEmail").value.trim();
-
-  const category =
-    document.getElementById("businessCategory").value;
-
-  const button = this.querySelector("button");
-
-  button.disabled = true;
-
-  try {
-
-    await window.SterlingAuth.registerAdvertiser(
-      businessName,
-      contactName,
-      email,
-      category
-    );
-
-    showMessage(
-      "advertiserMessage",
-      "Your advertiser registration has been submitted for administrator review."
-    );
-
-    await loadAdvertiser();
-
-  } catch(error) {
-
-    showMessage("advertiserMessage", error.message);
-
-  } finally {
-
-    button.disabled = false;
-
-  }
-
-});
-
-// =====================================
-// LOAD ADVERTISER PROFILE
-// =====================================
-
-async function loadAdvertiser() {
-
-  const advertiser =
-    await window.SterlingAuth.getAdvertiserProfile();
-
-  if (!advertiser) {
-
-    document.getElementById(
-      "advertiserRegistrationArea"
-    ).classList.remove("hidden");
-
-    document.getElementById(
-      "advertiserProfile"
-    ).classList.add("hidden");
-
-    return;
-
-  }
-
-  document.getElementById(
-    "advertiserRegistrationArea"
-  ).classList.add("hidden");
-
-  document.getElementById(
-    "advertiserProfile"
-  ).classList.remove("hidden");
-
-  document.getElementById("displayBusiness").textContent =
-    advertiser.business_name;
-
-  document.getElementById("displayContact").textContent =
-    advertiser.contact_name;
-
-  document.getElementById("displayBusinessEmail").textContent =
-    advertiser.email;
-
-  document.getElementById("displayCategory").textContent =
-    advertiser.category;
-
-  document.getElementById("displayStatus").textContent =
-    advertiser.status;
-
+async function showDashboard(){
+const profile=await window.SterlingAuth.getMemberProfile();
+if(!profile)return;
+
+document.getElementById("authSection").classList.add("hidden");
+document.getElementById("dashboardSection").classList.remove("hidden");
+
+document.getElementById("memberName").textContent=profile.full_name||"Member";
+document.getElementById("memberEmail").textContent=profile.email||"Not provided";
+document.getElementById("memberPhone").textContent=profile.phone||"Not provided";
+
+await loadAdvertiser();
+await initializeAdminDashboard();
 }
 
-// =====================================
-// LOAD MEMBER DASHBOARD
-// =====================================
+async function loadAdvertiser(){
+const advertiser=await window.SterlingAuth.getAdvertiserProfile();
 
-async function showDashboard() {
-
-  try {
-
-    const profile =
-      await window.SterlingAuth.getMemberProfile();
-
-    if (!profile) return;
-
-    document.getElementById("authSection")
-      .classList.add("hidden");
-
-    document.getElementById("dashboardSection")
-      .classList.remove("hidden");
-
-    document.getElementById("memberName").textContent =
-      profile.full_name || "Member";
-
-    document.getElementById("memberEmail").textContent =
-      profile.email || "Not provided";
-
-    document.getElementById("memberPhone").textContent =
-      profile.phone || "Not provided";
-
-    await loadAdvertiser();
-
-  } catch(error) {
-
-    alert("Dashboard error: " + error.message);
-
-  }
-
+if(!advertiser){
+document.getElementById("advertiserRegistrationArea").classList.remove("hidden");
+document.getElementById("advertiserProfile").classList.add("hidden");
+return;
 }
 
-// =====================================
-// LOGOUT
-// =====================================
+document.getElementById("advertiserRegistrationArea").classList.add("hidden");
+document.getElementById("advertiserProfile").classList.remove("hidden");
 
-document.getElementById("logoutButton")
-.addEventListener("click", async function() {
+document.getElementById("displayBusiness").textContent=advertiser.business_name||"";
+document.getElementById("displayContact").textContent=advertiser.contact_name||"";
+document.getElementById("displayBusinessEmail").textContent=advertiser.email||"";
+document.getElementById("displayCategory").textContent=advertiser.category||"";
+document.getElementById("displayStatus").textContent=advertiser.status||"Unknown";
+}
 
-  try {
+document.getElementById("loginForm").addEventListener("submit",async function(e){
+e.preventDefault();
+const button=this.querySelector("button");
+button.disabled=true;
+clearMessage("loginMessage");
 
-    await window.SterlingAuth.logoutMember();
+try{
+const method=document.getElementById("loginMethod").value;
+const password=document.getElementById("loginPassword").value;
 
-    document.getElementById("dashboardSection")
-      .classList.add("hidden");
-
-    document.getElementById("authSection")
-      .classList.remove("hidden");
-
-    this.disabled = false;
-
-  } catch(error) {
-
-    alert(error.message);
-
-  }
-
+if(method==="email"){
+await window.SterlingAuth.loginMember(document.getElementById("loginEmail").value,password);
+}else{
+await window.SterlingAuth.loginMemberWithPhone(document.getElementById("loginPhone").value,password);
+}
+await showDashboard();
+}catch(error){
+showMessage("loginMessage",error.message);
+}finally{button.disabled=false;}
 });
 
-// =====================================
-// CHECK EXISTING SESSION
-// =====================================
+document.getElementById("registerForm").addEventListener("submit",async function(e){
+e.preventDefault();
+const button=this.querySelector("button");
+button.disabled=true;
+clearMessage("registerMessage");
 
-async function initializeWebsite() {
+try{
+const name=document.getElementById("registerName").value;
+const password=document.getElementById("registerPassword").value;
+const method=document.getElementById("registerMethod").value;
+let result;
 
-  try {
+if(method==="email"){
+result=await window.SterlingAuth.registerMember(
+document.getElementById("registerEmail").value,password,name);
+}else{
+result=await window.SterlingAuth.registerMemberWithPhone(
+document.getElementById("registerPhone").value,password,name);
+}
 
-    const session =
-      await window.SterlingAuth.checkLogin();
+if(result.session){
+showMessage("registerMessage","Account created successfully.");
+await showDashboard();
+}else{
+showMessage("registerMessage","Registration submitted. Check your email if confirmation is required.");
+}
+this.reset();
+}catch(error){
+showMessage("registerMessage",error.message);
+}finally{button.disabled=false;}
+});
 
-    if (session) {
-      await showDashboard();
-    }
+document.getElementById("advertiserForm").addEventListener("submit",async function(e){
+e.preventDefault();
+const button=this.querySelector("button");
+button.disabled=true;
 
-  } catch(error) {
+try{
+await window.SterlingAuth.registerAdvertiser(
+document.getElementById("businessName").value.trim(),
+document.getElementById("contactName").value.trim(),
+document.getElementById("businessEmail").value.trim(),
+document.getElementById("businessCategory").value
+);
+showMessage("advertiserMessage","Registration submitted for administrator review.");
+await loadAdvertiser();
+}catch(error){
+showMessage("advertiserMessage",error.message);
+}finally{button.disabled=false;}
+});
 
-    console.error("Session check failed:", error);
+// ADMIN DASHBOARD
 
-  }
+async function initializeAdminDashboard(){
+const section=document.getElementById("adminSection");
+section.classList.add("hidden");
 
+try{
+const result=await window.SterlingAuth.getAdminStatus();
+if(result.isAdmin) section.classList.remove("hidden");
+}catch(error){
+console.error("Admin check:",error);
+}
+}
+
+document.getElementById("loadAdminRecords").addEventListener("click",async function(){
+const table=document.getElementById("adminTableSelect").value;
+const output=document.getElementById("adminRecords");
+const message=document.getElementById("adminMessage");
+
+this.disabled=true;
+output.textContent="";
+message.classList.add("hidden");
+
+try{
+const records=await window.SterlingAuth.getAdminRecords(table);
+
+if(!records.length){
+showMessage("adminMessage","No records found.");
+return;
+}
+
+records.forEach((record,index)=>{
+const card=document.createElement("div");
+card.className="card";
+
+const heading=document.createElement("h3");
+heading.textContent="Record "+(index+1);
+
+const details=document.createElement("pre");
+details.textContent=JSON.stringify(record,null,2);
+
+card.appendChild(heading);
+card.appendChild(details);
+output.appendChild(card);
+});
+
+}catch(error){
+showMessage("adminMessage",error.message);
+}finally{
+this.disabled=false;
+}
+});
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+try{
+await window.SterlingAuth.logoutMember();
+location.reload();
+}catch(error){alert(error.message);}
+});
+
+async function initializeWebsite(){
+try{
+const session=await window.SterlingAuth.checkLogin();
+if(session) await showDashboard();
+}catch(error){
+console.error("Website initialization:",error);
+}
 }
 
 initializeWebsite();
-
 </script>
-
 </body>
 </html>
