@@ -1,163 +1,315 @@
 
-const SUPABASE_URL = "https://nfeyyzhorinkhesxwpdp.supabase.co";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sterling Watch Capital</title>
 
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HNHgB0Ilaw4A6Onpm7kiSA_oSpUt93a";
+<style>
+* {
+  box-sizing: border-box;
+}
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5f8;
+  color: #172033;
+}
 
-async function registerMember(email, password, fullName, phone) {
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: fullName,
-        phone: phone
-      }
+header {
+  background: #101c35;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #00000010;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccd2dc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  background: #172b50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #254477;
+}
+
+.secondary {
+  background: #64748b;
+}
+
+.hidden {
+  display: none;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f1f3f6;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.status {
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  background: #eef2f7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Sterling Watch Capital</h1>
+  <p>Member and Advertiser Dashboard</p>
+</header>
+
+<div class="container">
+
+  <div id="authSection">
+
+    <div class="card">
+      <h2>Member Login</h2>
+
+      <input id="loginEmail" type="email" placeholder="Email address">
+      <input id="loginPassword" type="password" placeholder="Password">
+
+      <button onclick="login()">Login</button>
+    </div>
+
+    <div class="card">
+      <h2>Create Account</h2>
+
+      <input id="registerName" placeholder="Full name">
+      <input id="registerPhone" placeholder="Phone number">
+      <input id="registerEmail" type="email" placeholder="Email address">
+      <input id="registerPassword" type="password" placeholder="Password">
+
+      <button onclick="register()">Register</button>
+    </div>
+
+  </div>
+
+  <div id="dashboard" class="hidden">
+
+    <div class="card">
+      <h2>Member Dashboard</h2>
+      <p id="welcome"></p>
+      <p id="memberDetails"></p>
+      <button class="secondary" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="card">
+      <h2>Advertiser Registration</h2>
+
+      <input id="businessName" placeholder="Business name">
+      <input id="contactName" placeholder="Contact person">
+      <input id="advertiserEmail" type="email" placeholder="Business email">
+      <input id="businessCategory" placeholder="Business category">
+
+      <button onclick="submitAdvertiser()">Submit Application</button>
+
+      <p id="advertiserStatus"></p>
+    </div>
+
+    <div class="card">
+      <h2>Campaigns</h2>
+      <p>Campaign information will appear here.</p>
+    </div>
+
+    <div class="card">
+      <h2>Video Campaigns</h2>
+      <p>Available video campaigns will appear here.</p>
+    </div>
+
+    <div class="card">
+      <h2>Rewards</h2>
+      <p>Your reward information will appear here.</p>
+    </div>
+
+    <div id="adminSection" class="card hidden">
+      <h2>Administrator Dashboard</h2>
+
+      <p>View database records.</p>
+
+      <select id="adminTable">
+        <option value="profiles">Profiles</option>
+        <option value="advertisers">Advertisers</option>
+        <option value="campaigns">Campaigns</option>
+        <option value="campaign_videos">Campaign Videos</option>
+        <option value="advertiser_payments">Advertiser Payments</option>
+        <option value="membership_plans">Membership Plans</option>
+        <option value="memberships">Memberships</option>
+        <option value="membership_payments">Membership Payments</option>
+        <option value="referrals">Referrals</option>
+        <option value="reward_fund_allocations">Reward Fund Allocations</option>
+        <option value="reward_ledger">Reward Ledger</option>
+        <option value="video_tasks">Video Tasks</option>
+        <option value="video_completions">Video Completions</option>
+        <option value="withdrawal_requests">Withdrawal Requests</option>
+        <option value="host_settings">Host Settings</option>
+      </select>
+
+      <button onclick="loadAdminRecords()">Load Records</button>
+
+      <pre id="adminRecords">No records loaded.</pre>
+    </div>
+
+  </div>
+
+  <div id="message" class="status hidden"></div>
+
+</div>
+
+<!-- Load Supabase first, then the application code -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./apps.js"></script>
+
+<script>
+function showMessage(message) {
+  const box = document.getElementById("message");
+  box.textContent = message;
+  box.classList.remove("hidden");
+}
+
+async function register() {
+  try {
+    await SterlingAuth.registerMember(
+      document.getElementById("registerEmail").value.trim(),
+      document.getElementById("registerPassword").value,
+      document.getElementById("registerName").value.trim(),
+      document.getElementById("registerPhone").value.trim()
+    );
+
+    showMessage("Registration submitted. Check your email if confirmation is required.");
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
+
+async function login() {
+  try {
+    await SterlingAuth.loginMember(
+      document.getElementById("loginEmail").value.trim(),
+      document.getElementById("loginPassword").value
+    );
+
+    await showDashboard();
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
+
+async function logout() {
+  try {
+    await SterlingAuth.logoutMember();
+    location.reload();
+  } catch (error) {
+    showMessage(error.message);
+  }
+}
+
+async function showDashboard() {
+  try {
+    const session = await SterlingAuth.checkSession();
+
+    if (!session) return;
+
+    document.getElementById("authSection").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    document.getElementById("welcome").textContent =
+      "Welcome, " + (session.user.email || "Member");
+
+    const profile = await SterlingAuth.getMemberProfile();
+
+    if (profile) {
+      document.getElementById("memberDetails").textContent =
+        "Name: " + (profile.full_name || "Not provided");
     }
-  });
 
-  if (error) throw error;
-  return data;
-}
+    const advertiser = await SterlingAuth.getAdvertiserProfile();
 
-async function loginMember(email, password) {
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+    if (advertiser) {
+      document.getElementById("advertiserStatus").textContent =
+        "Advertiser application status: " + advertiser.status;
+    }
 
-  if (error) throw error;
-  return data;
-}
+    const admin = await SterlingAuth.getAdminStatus();
 
-async function logoutMember() {
-  const { error } = await supabaseClient.auth.signOut();
-  if (error) throw error;
-}
+    if (admin.isAdmin) {
+      document.getElementById("adminSection").classList.remove("hidden");
+    }
 
-async function checkSession() {
-  const { data, error } = await supabaseClient.auth.getSession();
-  if (error) throw error;
-  return data.session;
-}
-
-async function getMemberProfile() {
-  const { data: authData, error: authError } =
-    await supabaseClient.auth.getUser();
-
-  if (authError) throw authError;
-
-  const { data, error } = await supabaseClient
-    .from("profiles")
-    .select("*")
-    .eq("id", authData.user.id)
-    .maybeSingle();
-
-  if (error) throw error;
-  return data;
-}
-
-async function registerAdvertiser(details) {
-  const { data: authData, error: authError } =
-    await supabaseClient.auth.getUser();
-
-  if (authError) throw authError;
-
-  const { data, error } = await supabaseClient
-    .from("advertisers")
-    .insert({
-      user_id: authData.user.id,
-      business_name: details.business_name,
-      contact_name: details.contact_name,
-      email: details.email,
-      category: details.category,
-      status: "pending"
-    })
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data;
-}
-
-async function getAdvertiserProfile() {
-  const { data: authData, error: authError } =
-    await supabaseClient.auth.getUser();
-
-  if (authError) throw authError;
-
-  const { data, error } = await supabaseClient
-    .from("advertisers")
-    .select("*")
-    .eq("user_id", authData.user.id)
-    .maybeSingle();
-
-  if (error) throw error;
-  return data;
-}
-
-async function getAdminStatus() {
-  const { data, error } = await supabaseClient.auth.getUser();
-
-  if (error || !data.user) {
-    return { isAdmin: false };
+  } catch (error) {
+    showMessage(error.message);
   }
-
-  return {
-    isAdmin: data.user.app_metadata?.role === "admin"
-  };
 }
 
-const ADMIN_TABLES = [
-  "profiles",
-  "advertisers",
-  "campaigns",
-  "campaign_videos",
-  "advertiser_payments",
-  "membership_plans",
-  "memberships",
-  "membership_payments",
-  "referrals",
-  "reward_fund_allocations",
-  "reward_ledger",
-  "video_tasks",
-  "video_completions",
-  "withdrawal_requests",
-  "host_settings"
-];
+async function submitAdvertiser() {
+  try {
+    const result = await SterlingAuth.registerAdvertiser({
+      business_name: document.getElementById("businessName").value.trim(),
+      contact_name: document.getElementById("contactName").value.trim(),
+      email: document.getElementById("advertiserEmail").value.trim(),
+      category: document.getElementById("businessCategory").value.trim()
+    });
 
-async function getAdminRecords(tableName) {
-  const admin = await getAdminStatus();
+    document.getElementById("advertiserStatus").textContent =
+      "Application submitted: " + result.status;
 
-  if (!admin.isAdmin) {
-    throw new Error("Administrator access required.");
+  } catch (error) {
+    showMessage(error.message);
   }
-
-  if (!ADMIN_TABLES.includes(tableName)) {
-    throw new Error("Invalid table.");
-  }
-
-  const { data, error } = await supabaseClient
-    .from(tableName)
-    .select("*")
-    .limit(100);
-
-  if (error) throw error;
-  return data;
 }
 
-window.SterlingAuth = {
-  registerMember,
-  loginMember,
-  logoutMember,
-  checkSession,
-  getMemberProfile,
-  registerAdvertiser,
-  getAdvertiserProfile,
-  getAdminStatus,
-  getAdminRecords
-};
+async function loadAdminRecords() {
+  const table = document.getElementById("adminTable").value;
+  const output = document.getElementById("adminRecords");
+
+  output.textContent = "Loading...";
+
+  try {
+    const records = await SterlingAuth.getAdminRecords(table);
+    output.textContent = JSON.stringify(records, null, 2);
+  } catch (error) {
+    output.textContent = "Error: " + error.message;
+  }
+}
+
+if (typeof window.SterlingAuth !== "undefined") {
+  showDashboard();
+} else {
+  showMessage("Application files failed to load. Check apps.js and Supabase scripts.");
+}
+</script>
+
+</body>
+</html>
