@@ -7,12 +7,20 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_PUBLISHABLE_KEY
 );
 
-function formatPhoneNumber(phone) {
-  let number = String(phone || "").trim().replace(/[\s\-()]/g, "");
+// PHONE NUMBER FORMATTING
 
-  if (number.startsWith("00")) number = "+" + number.slice(2);
-  if (number.startsWith("0")) number = "+263" + number.slice(1);
-  else if (number.startsWith("263")) number = "+" + number;
+function formatPhoneNumber(phone) {
+  let number = String(phone || "")
+    .trim()
+    .replace(/[\s\-()]/g, "");
+
+  if (number.startsWith("00")) {
+    number = "+" + number.slice(2);
+  } else if (number.startsWith("0")) {
+    number = "+263" + number.slice(1);
+  } else if (number.startsWith("263")) {
+    number = "+" + number;
+  }
 
   if (!/^\+[1-9]\d{7,14}$/.test(number)) {
     throw new Error("Enter a valid international phone number.");
@@ -21,60 +29,106 @@ function formatPhoneNumber(phone) {
   return number;
 }
 
-async function registerMember(email, password, fullname) {
+// MEMBER REGISTRATION
+
+async function registerMember(email, password, fullname, phone) {
+  if (!fullname || !email || !password) {
+    throw new Error("Complete all required registration fields.");
+  }
+
+  const metadata = {
+    full_name: fullname.trim(),
+    fullname: fullname.trim(),
+    phone: phone ? formatPhoneNumber(phone) : null
+  };
+
   const { data, error } = await supabaseClient.auth.signUp({
     email: email.trim().toLowerCase(),
     password,
-    options: { data: { fullname: fullname.trim() } }
+    options: {
+      data: metadata
+    }
   });
+
   if (error) throw error;
+
   return data;
 }
 
+// PHONE REGISTRATION
+
 async function registerMemberWithPhone(phone, password, fullname) {
+  const formattedPhone = formatPhoneNumber(phone);
+
   const { data, error } = await supabaseClient.auth.signUp({
-    phone: formatPhoneNumber(phone),
+    phone: formattedPhone,
     password,
-    options: { data: { fullname: fullname.trim() } }
+    options: {
+      data: {
+        full_name: fullname.trim(),
+        fullname: fullname.trim(),
+        phone: formattedPhone
+      }
+    }
   });
+
   if (error) throw error;
+
   return data;
 }
+
+// MEMBER LOGIN
 
 async function loginMember(email, password) {
   const { data, error } = await supabaseClient.auth.signInWithPassword({
     email: email.trim().toLowerCase(),
     password
   });
+
   if (error) throw error;
+
   return data;
 }
+
+// PHONE LOGIN
 
 async function loginMemberWithPhone(phone, password) {
   const { data, error } = await supabaseClient.auth.signInWithPassword({
     phone: formatPhoneNumber(phone),
     password
   });
+
   if (error) throw error;
+
   return data;
 }
 
+// LOGOUT
+
 async function logoutMember() {
   const { error } = await supabaseClient.auth.signOut();
+
   if (error) throw error;
 }
 
+// CHECK SESSION
+
 async function checkLogin() {
   const { data, error } = await supabaseClient.auth.getSession();
+
   if (error) throw error;
+
   return data.session;
 }
+
+// MEMBER PROFILE
 
 async function getMemberProfile() {
   const { data: userData, error: userError } =
     await supabaseClient.auth.getUser();
 
   if (userError) throw userError;
+
   if (!userData.user) return null;
 
   const user = userData.user;
@@ -83,58 +137,92 @@ async function getMemberProfile() {
     .from("profiles")
     .select("id, full_name, phone, created_at")
     .eq("id", user.id)
-    .single();
+    .maybeSingle();
 
   if (error) throw error;
 
   return {
-    ...data,
+    ...(data || {}),
+    id: user.id,
+    full_name:
+      data?.full_name ||
+      user.user_metadata?.full_name ||
+      user.user_metadata?.fullname ||
+      "Member",
     email: user.email || null,
-    phone: data.phone || user.phone || null
+    phone:
+      data?.phone ||
+      user.user_metadata?.phone ||
+      user.phone ||
+      null
   };
 }
 
-async function registerAdvertiser(businessName, contactName, email, category) {
+// ADVERTISER REGISTRATION
+
+async function registerAdvertiser(
+  businessName,
+  contactName,
+  email,
+  category
+) {
   const { data: userData, error: userError } =
     await supabaseClient.auth.getUser();
 
   if (userError) throw userError;
-  if (!userData.user) throw new Error("Please log in first.");
+
+  if (!userData.user) {
+    throw new Error("Please log in first.");
+  }
+
+  if (!businessName || !contactName || !email || !category) {
+    throw new Error("Complete all advertiser registration fields.");
+  }
 
   const user = userData.user;
 
-  const { data: existing, error: checkError } = await supabaseClient
-    .from("advertisers")
-    .select("id")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  const { data: existing, error: checkError } =
+    await supabaseClient
+      .from("advertisers")
+      .select("id")
+      .eq("user_id", user.id)
+      .maybeSingle();
 
   if (checkError) throw checkError;
-  if (existing) throw new Error("Advertiser registration already exists.");
+
+  if (existing) {
+    throw new Error("Advertiser registration already exists.");
+  }
 
   const { data, error } = await supabaseClient
     .from("advertisers")
     .insert({
       user_id: user.id,
-      business_name: businessName,
-      contact_name: contactName,
-      email,
-      category,
+      business_name: businessName.trim(),
+      contact_name: contactName.trim(),
+      email: email.trim().toLowerCase(),
+      category: category.trim(),
       status: "pending"
     })
     .select()
     .single();
 
   if (error) throw error;
+
   return data;
 }
+
+// GET ADVERTISER PROFILE
 
 async function getAdvertiserProfile() {
   const { data: userData, error: userError } =
     await supabaseClient.auth.getUser();
 
   if (userError) throw userError;
-  if (!userData.user) throw new Error("Please log in first.");
+
+  if (!userData.user) {
+    throw new Error("Please log in first.");
+  }
 
   const { data, error } = await supabaseClient
     .from("advertisers")
@@ -143,11 +231,15 @@ async function getAdvertiserProfile() {
     .maybeSingle();
 
   if (error) throw error;
+
   return data;
 }
 
+// GET ADVERTISER CAMPAIGNS
+
 async function getAdvertiserCampaigns() {
   const advertiser = await getAdvertiserProfile();
+
   if (!advertiser) return [];
 
   const { data, error } = await supabaseClient
@@ -157,6 +249,7 @@ async function getAdvertiserCampaigns() {
     .order("created_at", { ascending: false });
 
   if (error) throw error;
+
   return data || [];
 }
 
@@ -164,6 +257,7 @@ async function getAdvertiserCampaigns() {
 
 async function getAdminStatus() {
   const { data, error } = await supabaseClient.auth.getUser();
+
   if (error) throw error;
 
   const user = data.user;
@@ -174,7 +268,7 @@ async function getAdminStatus() {
   };
 }
 
-// ADMIN TABLE READING
+// ADMIN TABLES
 
 const ADMIN_TABLES = [
   "profiles",
@@ -194,6 +288,8 @@ const ADMIN_TABLES = [
   "host_settings"
 ];
 
+// ADMIN RECORD RETRIEVAL
+
 async function getAdminRecords(tableName) {
   const admin = await getAdminStatus();
 
@@ -211,8 +307,11 @@ async function getAdminRecords(tableName) {
     .limit(100);
 
   if (error) throw error;
+
   return data || [];
 }
+
+// EXPORT FUNCTIONS
 
 window.SterlingAuth = {
   registerMember,
