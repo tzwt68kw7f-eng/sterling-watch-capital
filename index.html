@@ -100,26 +100,18 @@ pre {
 
 <div class="container">
 
-  <!-- AUTHENTICATION -->
-
   <div id="authSection">
 
     <div class="card">
       <h2>Member Login</h2>
 
-      <input
-        id="loginEmail"
-        type="text"
+      <input id="loginEmail" type="text"
         placeholder="Email address or phone number"
-        autocomplete="username"
-      >
+        autocomplete="username">
 
-      <input
-        id="loginPassword"
-        type="password"
+      <input id="loginPassword" type="password"
         placeholder="Password"
-        autocomplete="current-password"
-      >
+        autocomplete="current-password">
 
       <button onclick="login()">Login</button>
     </div>
@@ -129,23 +121,14 @@ pre {
 
       <input id="registerName" placeholder="Full name">
 
-      <input
-        id="registerPhone"
-        type="tel"
-        placeholder="Phone number (e.g. 0771234567)"
-      >
+      <input id="registerPhone" type="tel"
+        placeholder="Phone number (e.g. 0771234567)">
 
-      <input
-        id="registerEmail"
-        type="email"
-        placeholder="Email address"
-      >
+      <input id="registerEmail" type="email"
+        placeholder="Email address">
 
-      <input
-        id="registerPassword"
-        type="password"
-        placeholder="Create password"
-      >
+      <input id="registerPassword" type="password"
+        placeholder="Create password">
 
       <button onclick="register()">Register</button>
 
@@ -155,8 +138,6 @@ pre {
     </div>
 
   </div>
-
-  <!-- MEMBER DASHBOARD -->
 
   <div id="dashboard" class="hidden">
 
@@ -170,33 +151,21 @@ pre {
       <button class="secondary" onclick="logout()">Logout</button>
     </div>
 
-    <!-- ADVERTISER -->
-
     <div class="card">
       <h2 class="section-title">Advertiser Registration</h2>
 
       <input id="businessName" placeholder="Business name">
-
       <input id="contactName" placeholder="Contact person">
-
-      <input
-        id="advertiserEmail"
-        type="email"
-        placeholder="Business email"
-      >
-
+      <input id="advertiserEmail" type="email"
+        placeholder="Business email">
       <input id="businessCategory" placeholder="Business category">
 
-      <button onclick="submitAdvertiser()">
-        Submit Application
-      </button>
+      <button onclick="submitAdvertiser()">Submit Application</button>
 
       <p id="advertiserStatus" class="status">
         No advertiser application loaded.
       </p>
     </div>
-
-    <!-- CAMPAIGNS -->
 
     <div class="card">
       <h2 class="section-title">Campaigns</h2>
@@ -205,8 +174,6 @@ pre {
 
       <pre id="campaignRecords">No campaigns loaded.</pre>
     </div>
-
-    <!-- VIDEO CAMPAIGNS -->
 
     <div class="card">
       <h2 class="section-title">Video Campaigns</h2>
@@ -217,8 +184,6 @@ pre {
       </p>
     </div>
 
-    <!-- REWARDS -->
-
     <div class="card">
       <h2 class="section-title">Rewards</h2>
 
@@ -227,8 +192,6 @@ pre {
         rewards system is connected.
       </p>
     </div>
-
-    <!-- ADMIN DASHBOARD -->
 
     <div id="adminSection" class="card hidden">
 
@@ -270,7 +233,7 @@ pre {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- APPLICATION CODE -->
+<!-- LOAD APPLICATION CODE ONCE -->
 
 <script src="./apps.js"></script>
 
@@ -280,7 +243,6 @@ pre {
 
 function showMessage(message) {
   const box = document.getElementById("message");
-
   box.textContent = message;
   box.classList.remove("hidden");
 }
@@ -308,12 +270,7 @@ async function register() {
       throw new Error("Password must contain at least 6 characters.");
     }
 
-    await SterlingAuth.registerMember(
-      email,
-      password,
-      name,
-      phone
-    );
+    await SterlingAuth.registerMember(email, password, name, phone);
 
     showMessage(
       "Registration submitted successfully. Check your email if confirmation is required."
@@ -330,11 +287,8 @@ async function login() {
   hideMessage();
 
   try {
-    const identifier =
-      document.getElementById("loginEmail").value.trim();
-
-    const password =
-      document.getElementById("loginPassword").value;
+    const identifier = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
 
     if (!identifier || !password) {
       throw new Error("Enter your login details.");
@@ -388,8 +342,6 @@ async function showDashboard() {
       "Email: " + (profile?.email || "Not available") +
       " | Phone: " + (profile?.phone || "Not provided");
 
-    // ADVERTISER PROFILE
-
     try {
       const advertiser = await SterlingAuth.getAdvertiserProfile();
 
@@ -413,8 +365,6 @@ async function showDashboard() {
     } catch (error) {
       console.error("Advertiser profile:", error.message);
     }
-
-    // ADMIN ACCESS
 
     const admin = await SterlingAuth.getAdminStatus();
 
@@ -464,7 +414,6 @@ async function submitAdvertiser() {
 
 async function loadCampaigns() {
   const output = document.getElementById("campaignRecords");
-
   output.textContent = "Loading campaigns...";
 
   try {
@@ -483,7 +432,6 @@ async function loadCampaigns() {
 
 async function loadAdminRecords() {
   const table = document.getElementById("adminTable").value;
-
   const output = document.getElementById("adminRecords");
 
   output.textContent = "Loading records...";
@@ -503,6 +451,7 @@ async function loadAdminRecords() {
 // AUTOMATIC SESSION CHECK
 
 document.addEventListener("DOMContentLoaded", async function() {
+
   if (typeof window.SterlingAuth === "undefined") {
     showMessage(
       "Application files failed to load. Check apps.js and Supabase scripts."
@@ -511,9 +460,10 @@ document.addEventListener("DOMContentLoaded", async function() {
   }
 
   await showDashboard();
+
 });
 
 </script>
-<script src="./apps.js"></script>
+
 </body>
 </html>
