@@ -7,7 +7,9 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_PUBLISHABLE_KEY
 );
 
+// =====================================
 // PHONE NUMBER FORMATTING
+// =====================================
 
 function formatPhoneNumber(phone) {
   let number = String(phone || "")
@@ -29,7 +31,9 @@ function formatPhoneNumber(phone) {
   return number;
 }
 
+// =====================================
 // MEMBER REGISTRATION
+// =====================================
 
 async function registerMember(email, password, fullname, phone) {
   if (!fullname || !email || !password) {
@@ -55,7 +59,9 @@ async function registerMember(email, password, fullname, phone) {
   return data;
 }
 
+// =====================================
 // PHONE REGISTRATION
+// =====================================
 
 async function registerMemberWithPhone(phone, password, fullname) {
   const formattedPhone = formatPhoneNumber(phone);
@@ -77,7 +83,9 @@ async function registerMemberWithPhone(phone, password, fullname) {
   return data;
 }
 
+// =====================================
 // MEMBER LOGIN
+// =====================================
 
 async function loginMember(email, password) {
   const { data, error } = await supabaseClient.auth.signInWithPassword({
@@ -90,7 +98,9 @@ async function loginMember(email, password) {
   return data;
 }
 
+// =====================================
 // PHONE LOGIN
+// =====================================
 
 async function loginMemberWithPhone(phone, password) {
   const { data, error } = await supabaseClient.auth.signInWithPassword({
@@ -103,7 +113,9 @@ async function loginMemberWithPhone(phone, password) {
   return data;
 }
 
+// =====================================
 // LOGOUT
+// =====================================
 
 async function logoutMember() {
   const { error } = await supabaseClient.auth.signOut();
@@ -111,7 +123,9 @@ async function logoutMember() {
   if (error) throw error;
 }
 
-// CHECK SESSION
+// =====================================
+// CHECK LOGIN SESSION
+// =====================================
 
 async function checkLogin() {
   const { data, error } = await supabaseClient.auth.getSession();
@@ -121,7 +135,9 @@ async function checkLogin() {
   return data.session;
 }
 
+// =====================================
 // MEMBER PROFILE
+// =====================================
 
 async function getMemberProfile() {
   const { data: userData, error: userError } =
@@ -158,7 +174,9 @@ async function getMemberProfile() {
   };
 }
 
+// =====================================
 // ADVERTISER REGISTRATION
+// =====================================
 
 async function registerAdvertiser(
   businessName,
@@ -212,7 +230,9 @@ async function registerAdvertiser(
   return data;
 }
 
+// =====================================
 // GET ADVERTISER PROFILE
+// =====================================
 
 async function getAdvertiserProfile() {
   const { data: userData, error: userError } =
@@ -235,7 +255,9 @@ async function getAdvertiserProfile() {
   return data;
 }
 
+// =====================================
 // GET ADVERTISER CAMPAIGNS
+// =====================================
 
 async function getAdvertiserCampaigns() {
   const advertiser = await getAdvertiserProfile();
@@ -253,22 +275,43 @@ async function getAdvertiserCampaigns() {
   return data || [];
 }
 
+// =====================================
 // ADMIN VERIFICATION
+// =====================================
 
 async function getAdminStatus() {
-  const { data, error } = await supabaseClient.auth.getUser();
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  if (!sessionData.session) {
+    return {
+      isAdmin: false,
+      user: null
+    };
+  }
+
+  const { data, error } =
+    await supabaseClient.auth.getUser();
 
   if (error) throw error;
 
   const user = data.user;
 
+  const isAdmin =
+    !!user &&
+    user.app_metadata?.role === "admin";
+
   return {
-    isAdmin: !!user && user.app_metadata?.role === "admin",
+    isAdmin,
     user
   };
 }
 
+// =====================================
 // ADMIN TABLES
+// =====================================
 
 const ADMIN_TABLES = [
   "profiles",
@@ -288,7 +331,9 @@ const ADMIN_TABLES = [
   "host_settings"
 ];
 
+// =====================================
 // ADMIN RECORD RETRIEVAL
+// =====================================
 
 async function getAdminRecords(tableName) {
   const admin = await getAdminStatus();
@@ -311,7 +356,9 @@ async function getAdminRecords(tableName) {
   return data || [];
 }
 
-// EXPORT FUNCTIONS
+// =====================================
+// EXPORT APPLICATION FUNCTIONS
+// =====================================
 
 window.SterlingAuth = {
   registerMember,
