@@ -7,9 +7,7 @@
 <title>Sterling Watch Capital</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -21,14 +19,16 @@ body {
 header {
   background: #101c35;
   color: white;
-  padding: 20px;
+  padding: 24px 15px;
   text-align: center;
 }
 
+header h1 { margin: 0 0 8px; }
+
 .container {
-  max-width: 850px;
+  max-width: 900px;
   margin: 25px auto;
-  padding: 20px;
+  padding: 15px;
 }
 
 .card {
@@ -41,7 +41,7 @@ header {
 
 input, select, button {
   width: 100%;
-  padding: 12px;
+  padding: 13px;
   margin: 8px 0;
   border: 1px solid #ccd2dc;
   border-radius: 6px;
@@ -55,17 +55,11 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: #254477;
-}
+button:hover { background: #254477; }
 
-.secondary {
-  background: #64748b;
-}
+.secondary { background: #64748b; }
 
-.hidden {
-  display: none;
-}
+.hidden { display: none !important; }
 
 pre {
   white-space: pre-wrap;
@@ -73,13 +67,26 @@ pre {
   background: #f1f3f6;
   padding: 12px;
   border-radius: 6px;
+  max-height: 450px;
+  overflow: auto;
 }
 
 .status {
-  padding: 10px;
+  padding: 12px;
   margin-top: 10px;
   border-radius: 6px;
   background: #eef2f7;
+  overflow-wrap: anywhere;
+}
+
+.section-title {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 10px;
+}
+
+.small {
+  color: #64748b;
+  font-size: 13px;
 }
 </style>
 </head>
@@ -93,13 +100,26 @@ pre {
 
 <div class="container">
 
+  <!-- AUTHENTICATION -->
+
   <div id="authSection">
 
     <div class="card">
       <h2>Member Login</h2>
 
-      <input id="loginEmail" type="email" placeholder="Email address">
-      <input id="loginPassword" type="password" placeholder="Password">
+      <input
+        id="loginEmail"
+        type="text"
+        placeholder="Email address or phone number"
+        autocomplete="username"
+      >
+
+      <input
+        id="loginPassword"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+      >
 
       <button onclick="login()">Login</button>
     </div>
@@ -108,56 +128,113 @@ pre {
       <h2>Create Account</h2>
 
       <input id="registerName" placeholder="Full name">
-      <input id="registerPhone" placeholder="Phone number">
-      <input id="registerEmail" type="email" placeholder="Email address">
-      <input id="registerPassword" type="password" placeholder="Password">
+
+      <input
+        id="registerPhone"
+        type="tel"
+        placeholder="Phone number (e.g. 0771234567)"
+      >
+
+      <input
+        id="registerEmail"
+        type="email"
+        placeholder="Email address"
+      >
+
+      <input
+        id="registerPassword"
+        type="password"
+        placeholder="Create password"
+      >
 
       <button onclick="register()">Register</button>
+
+      <p class="small">
+        Email confirmation may be required before your first login.
+      </p>
     </div>
 
   </div>
 
+  <!-- MEMBER DASHBOARD -->
+
   <div id="dashboard" class="hidden">
 
     <div class="card">
-      <h2>Member Dashboard</h2>
-      <p id="welcome"></p>
+      <h2 class="section-title">Member Dashboard</h2>
+
+      <h3 id="welcome">Welcome</h3>
+
       <p id="memberDetails"></p>
+
       <button class="secondary" onclick="logout()">Logout</button>
     </div>
 
+    <!-- ADVERTISER -->
+
     <div class="card">
-      <h2>Advertiser Registration</h2>
+      <h2 class="section-title">Advertiser Registration</h2>
 
       <input id="businessName" placeholder="Business name">
+
       <input id="contactName" placeholder="Contact person">
-      <input id="advertiserEmail" type="email" placeholder="Business email">
+
+      <input
+        id="advertiserEmail"
+        type="email"
+        placeholder="Business email"
+      >
+
       <input id="businessCategory" placeholder="Business category">
 
-      <button onclick="submitAdvertiser()">Submit Application</button>
+      <button onclick="submitAdvertiser()">
+        Submit Application
+      </button>
 
-      <p id="advertiserStatus"></p>
+      <p id="advertiserStatus" class="status">
+        No advertiser application loaded.
+      </p>
     </div>
 
-    <div class="card">
-      <h2>Campaigns</h2>
-      <p>Campaign information will appear here.</p>
-    </div>
-
-    <div class="card">
-      <h2>Video Campaigns</h2>
-      <p>Available video campaigns will appear here.</p>
-    </div>
+    <!-- CAMPAIGNS -->
 
     <div class="card">
-      <h2>Rewards</h2>
-      <p>Your reward information will appear here.</p>
+      <h2 class="section-title">Campaigns</h2>
+
+      <button onclick="loadCampaigns()">Refresh Campaigns</button>
+
+      <pre id="campaignRecords">No campaigns loaded.</pre>
     </div>
+
+    <!-- VIDEO CAMPAIGNS -->
+
+    <div class="card">
+      <h2 class="section-title">Video Campaigns</h2>
+
+      <p>
+        Video campaign information will appear here when the
+        campaign and video task features are connected.
+      </p>
+    </div>
+
+    <!-- REWARDS -->
+
+    <div class="card">
+      <h2 class="section-title">Rewards</h2>
+
+      <p>
+        Your reward information will appear here once the
+        rewards system is connected.
+      </p>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
 
     <div id="adminSection" class="card hidden">
-      <h2>Administrator Dashboard</h2>
 
-      <p>View database records.</p>
+      <h2 class="section-title">Administrator Dashboard</h2>
+
+      <p>Database management and records.</p>
 
       <select id="adminTable">
         <option value="profiles">Profiles</option>
@@ -180,6 +257,7 @@ pre {
       <button onclick="loadAdminRecords()">Load Records</button>
 
       <pre id="adminRecords">No records loaded.</pre>
+
     </div>
 
   </div>
@@ -188,44 +266,94 @@ pre {
 
 </div>
 
-<!-- Load Supabase first, then the application code -->
+<!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- APPLICATION CODE -->
+
 <script src="./apps.js"></script>
 
 <script>
+
+// GENERAL MESSAGE
+
 function showMessage(message) {
   const box = document.getElementById("message");
+
   box.textContent = message;
   box.classList.remove("hidden");
 }
 
+function hideMessage() {
+  document.getElementById("message").classList.add("hidden");
+}
+
+// REGISTER
+
 async function register() {
+  hideMessage();
+
   try {
+    const name = document.getElementById("registerName").value.trim();
+    const phone = document.getElementById("registerPhone").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    if (!name || !email || !password) {
+      throw new Error("Please complete all required fields.");
+    }
+
+    if (password.length < 6) {
+      throw new Error("Password must contain at least 6 characters.");
+    }
+
     await SterlingAuth.registerMember(
-      document.getElementById("registerEmail").value.trim(),
-      document.getElementById("registerPassword").value,
-      document.getElementById("registerName").value.trim(),
-      document.getElementById("registerPhone").value.trim()
+      email,
+      password,
+      name,
+      phone
     );
 
-    showMessage("Registration submitted. Check your email if confirmation is required.");
+    showMessage(
+      "Registration submitted successfully. Check your email if confirmation is required."
+    );
+
   } catch (error) {
     showMessage(error.message);
   }
 }
+
+// LOGIN
 
 async function login() {
+  hideMessage();
+
   try {
-    await SterlingAuth.loginMember(
-      document.getElementById("loginEmail").value.trim(),
-      document.getElementById("loginPassword").value
-    );
+    const identifier =
+      document.getElementById("loginEmail").value.trim();
+
+    const password =
+      document.getElementById("loginPassword").value;
+
+    if (!identifier || !password) {
+      throw new Error("Enter your login details.");
+    }
+
+    if (identifier.includes("@")) {
+      await SterlingAuth.loginMember(identifier, password);
+    } else {
+      await SterlingAuth.loginMemberWithPhone(identifier, password);
+    }
 
     await showDashboard();
+
   } catch (error) {
     showMessage(error.message);
   }
 }
+
+// LOGOUT
 
 async function logout() {
   try {
@@ -236,36 +364,64 @@ async function logout() {
   }
 }
 
+// LOAD DASHBOARD
+
 async function showDashboard() {
   try {
-    const session = await SterlingAuth.checkSession();
+    const session = await SterlingAuth.checkLogin();
 
-    if (!session) return;
+    if (!session) {
+      document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("dashboard").classList.add("hidden");
+      return;
+    }
 
     document.getElementById("authSection").classList.add("hidden");
     document.getElementById("dashboard").classList.remove("hidden");
 
-    document.getElementById("welcome").textContent =
-      "Welcome, " + (session.user.email || "Member");
-
     const profile = await SterlingAuth.getMemberProfile();
 
-    if (profile) {
-      document.getElementById("memberDetails").textContent =
-        "Name: " + (profile.full_name || "Not provided");
+    document.getElementById("welcome").textContent =
+      "Welcome, " + (profile?.full_name || "Member");
+
+    document.getElementById("memberDetails").textContent =
+      "Email: " + (profile?.email || "Not available") +
+      " | Phone: " + (profile?.phone || "Not provided");
+
+    // ADVERTISER PROFILE
+
+    try {
+      const advertiser = await SterlingAuth.getAdvertiserProfile();
+
+      if (advertiser) {
+        document.getElementById("advertiserStatus").textContent =
+          "Advertiser application status: " + advertiser.status;
+
+        document.getElementById("businessName").value =
+          advertiser.business_name || "";
+
+        document.getElementById("contactName").value =
+          advertiser.contact_name || "";
+
+        document.getElementById("advertiserEmail").value =
+          advertiser.email || "";
+
+        document.getElementById("businessCategory").value =
+          advertiser.category || "";
+      }
+
+    } catch (error) {
+      console.error("Advertiser profile:", error.message);
     }
 
-    const advertiser = await SterlingAuth.getAdvertiserProfile();
-
-    if (advertiser) {
-      document.getElementById("advertiserStatus").textContent =
-        "Advertiser application status: " + advertiser.status;
-    }
+    // ADMIN ACCESS
 
     const admin = await SterlingAuth.getAdminStatus();
 
     if (admin.isAdmin) {
       document.getElementById("adminSection").classList.remove("hidden");
+    } else {
+      document.getElementById("adminSection").classList.add("hidden");
     }
 
   } catch (error) {
@@ -273,42 +429,90 @@ async function showDashboard() {
   }
 }
 
+// ADVERTISER REGISTRATION
+
 async function submitAdvertiser() {
   try {
-    const result = await SterlingAuth.registerAdvertiser({
-      business_name: document.getElementById("businessName").value.trim(),
-      contact_name: document.getElementById("contactName").value.trim(),
-      email: document.getElementById("advertiserEmail").value.trim(),
-      category: document.getElementById("businessCategory").value.trim()
-    });
+    const businessName =
+      document.getElementById("businessName").value.trim();
+
+    const contactName =
+      document.getElementById("contactName").value.trim();
+
+    const email =
+      document.getElementById("advertiserEmail").value.trim();
+
+    const category =
+      document.getElementById("businessCategory").value.trim();
+
+    const result = await SterlingAuth.registerAdvertiser(
+      businessName,
+      contactName,
+      email,
+      category
+    );
 
     document.getElementById("advertiserStatus").textContent =
-      "Application submitted: " + result.status;
+      "Application submitted successfully. Status: " + result.status;
 
   } catch (error) {
     showMessage(error.message);
   }
 }
 
-async function loadAdminRecords() {
-  const table = document.getElementById("adminTable").value;
-  const output = document.getElementById("adminRecords");
+// LOAD CAMPAIGNS
 
-  output.textContent = "Loading...";
+async function loadCampaigns() {
+  const output = document.getElementById("campaignRecords");
+
+  output.textContent = "Loading campaigns...";
 
   try {
-    const records = await SterlingAuth.getAdminRecords(table);
-    output.textContent = JSON.stringify(records, null, 2);
+    const campaigns = await SterlingAuth.getAdvertiserCampaigns();
+
+    output.textContent = campaigns.length
+      ? JSON.stringify(campaigns, null, 2)
+      : "No advertiser campaigns found.";
+
   } catch (error) {
     output.textContent = "Error: " + error.message;
   }
 }
 
-if (typeof window.SterlingAuth !== "undefined") {
-  showDashboard();
-} else {
-  showMessage("Application files failed to load. Check apps.js and Supabase scripts.");
+// ADMIN RECORDS
+
+async function loadAdminRecords() {
+  const table = document.getElementById("adminTable").value;
+
+  const output = document.getElementById("adminRecords");
+
+  output.textContent = "Loading records...";
+
+  try {
+    const records = await SterlingAuth.getAdminRecords(table);
+
+    output.textContent = records.length
+      ? JSON.stringify(records, null, 2)
+      : "No records found.";
+
+  } catch (error) {
+    output.textContent = "Error: " + error.message;
+  }
 }
+
+// AUTOMATIC SESSION CHECK
+
+document.addEventListener("DOMContentLoaded", async function() {
+  if (typeof window.SterlingAuth === "undefined") {
+    showMessage(
+      "Application files failed to load. Check apps.js and Supabase scripts."
+    );
+    return;
+  }
+
+  await showDashboard();
+});
+
 </script>
 
 </body>
